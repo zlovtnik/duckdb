@@ -1,0 +1,65 @@
+# Gradle
+/.gradle/
+/build/
+/out/
+
+# Gradle wrapper caches and generated libs
+/gradle-cache/
+/libs/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs and runtime files
+/bootrun.log
+/bootrun.pid
+/logs/
+*.log
+
+# Temporary and swap files
+*.swp
+*~
+
+# Generated sources
+/generated/
+
+# Test / coverage
+coverage/
+jacoco.exec
+
+# Native crash logs
+hs_err_pid*
+
+# Environment / local config
+.env
+.env.*
+
+# DuckDB database files (ignore local DB files)
+/data/*.duckdb
+/data/*.duckdb*
+
+# Misc lock / temp files
+*.lock
+
+.fake
