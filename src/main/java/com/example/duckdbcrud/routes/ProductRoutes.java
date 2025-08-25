@@ -3,6 +3,9 @@ package com.example.duckdbcrud.routes;
 import com.example.duckdbcrud.model.Product;
 import com.example.duckdbcrud.service.ProductService;
 import com.example.duckdbcrud.exception.ProductNotFoundException;
+
+import java.util.logging.Logger;
+
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.model.rest.RestBindingMode;
 import org.apache.camel.model.rest.RestParamType;
@@ -29,7 +32,9 @@ public class ProductRoutes extends RouteBuilder {
     
     @Override
     public void configure() throws Exception {
-        
+
+        Logger logger = Logger.getLogger(ProductRoutes.class.getName());
+
         // Global exception handling
         onException(ProductNotFoundException.class)
             .handled(true)
@@ -44,6 +49,7 @@ public class ProductRoutes extends RouteBuilder {
             .setBody(simple("{\"error\": \"Bad request\", \"message\": \"${exception.message}\"}"));
             
         onException(Exception.class)
+            .log("Unhandled exception occurred")
             .handled(true)
             .setHeader(CONTENT_TYPE, constant(APPLICATION_JSON))
             .setHeader(HTTP_RESPONSE_CODE, constant(500))

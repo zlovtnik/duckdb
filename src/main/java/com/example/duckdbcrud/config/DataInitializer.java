@@ -30,6 +30,7 @@ public class DataInitializer implements CommandLineRunner {
     }
     
     private void initializeData() {
+        logger.info("Initializing sample data...");
         Product product1 = new Product(1L, "Laptop", "High-performance laptop for development", 
                                       new BigDecimal("1299.99"), 10);
         Product product2 = new Product(2L, "Smartphone", "Latest Android smartphone", 
