@@ -19,15 +19,15 @@ public class DuckDBConfig {
     @Primary
     @ConfigurationProperties("spring.datasource")
     public DataSourceProperties dataSourceProperties() {
-        logger.info("Loading DataSourceProperties");
+        logger.debug("Loading DataSourceProperties");
         return new DataSourceProperties();
     }
     
     @Bean
     @Primary
-    public DataSource dataSource() {
-        logger.info("Loading DataSource");
-        return dataSourceProperties()
+    public DataSource dataSource(DataSourceProperties props) {
+        logger.debug("Initializing DataSource bean");
+        return props
                 .initializeDataSourceBuilder()
                 .build();
     }

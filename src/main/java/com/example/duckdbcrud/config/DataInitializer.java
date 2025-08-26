@@ -30,7 +30,8 @@ public class DataInitializer implements CommandLineRunner {
     }
     
     private void initializeData() {
-        logger.info("Initializing sample data...");
+        final int targetInsertSize = 5;
+        logger.info("Seeding {} sample products...", targetInsertSize);
         Product product1 = new Product(1L, "Laptop", "High-performance laptop for development", 
                                       new BigDecimal("1299.99"), 10);
         Product product2 = new Product(2L, "Smartphone", "Latest Android smartphone", 
@@ -41,13 +42,14 @@ public class DataInitializer implements CommandLineRunner {
                                       new BigDecimal("89.99"), 30);
         Product product5 = new Product(5L, "Mouse", "Wireless optical mouse", 
                                       new BigDecimal("29.99"), 75);
-        
+
         productRepository.save(product1);
         productRepository.save(product2);
         productRepository.save(product3);
         productRepository.save(product4);
         productRepository.save(product5);
-        
-        logger.info("Sample data initialized with {} products", productRepository.count());
+
+        long finalCount = productRepository.count();
+        logger.info("Sample data seed complete: intended {} products, actual count {}", targetInsertSize, finalCount);
     }
 }
